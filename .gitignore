@@ -12,3 +12,4 @@ site/modelos/lista.js
 modelos/
 pacotes/
 falhas-modelos.txt
+.vercel

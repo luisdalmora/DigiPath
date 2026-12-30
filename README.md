@@ -17,3 +17,11 @@ Extraia o projeto e abra Iniciar.bat. Para reaproveitar modelos numerados do Dig
 ## Créditos
 
 Guia independente e não oficial. Digimon e o material do jogo pertencem aos respectivos titulares. O motor de exibição é adaptado do [DSTS Viewer](https://nuffle.me/dsts-viewer) de Nuffle. Consulte site/licencas para os avisos de licença do software. A licença do código não abrange personagens, marcas, ilustrações ou modelos.
+
+## Modelos e publicação
+
+Para instalar os 476 modelos da distribuição na edição portátil, rode Instalar-todos-3D.bat. O download é dividido em lotes e confere o SHA-256 de cada GLB antes de criar o arquivo local. Pode ocupar vários gigabytes. Para interromper, pressione Ctrl+C. Execute o arquivo de novo para retomar. Se já possui a coleção da 0.8, prefira Importar-3D.bat para não baixar de novo.
+
+O site hospedado mantém o catálogo, o estilo, as miniaturas, os retratos e o motor 3D em arquivos separados. Os pacotes de modelos ficam na seção Releases. O comando de compilação é `node build.mjs` com Node 22 ou superior e unzip. Ele prepara a pasta dist, confere os 476 arquivos e interrompe a publicação se algum divergir. A edição web usa os GLBs individualmente e a edição local pode abrir diretamente pelo navegador com os arquivos JS numerados. Use `?d=430` no endereço da página para abrir uma ficha específica.
+
+Dados em português são adaptações resumidas dos perfis. Uma marca de adquirido não garante que o Digimon atenda aos requisitos. Os valores servem para consulta. O histórico fica neste navegador e os favoritos acompanham o backup do progresso.
