@@ -1,0 +1,14 @@
+.vercel/
+dist/
+.env*
+*.log
+__pycache__/
+*.pyc
+*.part
+*.zip
+*.glb
+site/modelos/[0-9]*.js
+site/modelos/lista.js
+modelos/
+pacotes/
+falhas-modelos.txt
