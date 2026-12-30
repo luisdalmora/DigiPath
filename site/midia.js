@@ -1,3 +1,4 @@
+const apk11=navigator.userAgent.includes('DigiPathAndroid/')
 const local9=location.protocol==='file:',cache9='digipath-modelos-09',instalados=new Set(local9?window.modelosLocais||[]:[])
 const modeloUrl=n=>new URL('./modelos/'+String(n).padStart(3,'0')+'.glb',location.href).href
 function tamanho(bytes){return (bytes/1048576).toLocaleString('pt-BR',{maximumFractionDigits:1})+' MB'}
@@ -24,7 +25,7 @@ async function atualizarMidia(){
 }
 async function gestao(){
  await atualizarMidia()
- pop('panel9',title('Modelos 3D')+'<p id="uso"></p>'+(local9?'<p>Use Importar-3D.bat para adicionar arquivos. Para liberar espaço, mova o arquivo numerado para outra pasta e rode Atualizar-lista.bat.</p>':'<p>Os modelos abertos ficam no cache quando há espaço disponível. Remover libera apenas a cópia deste navegador.</p><button id="galeria" onclick="salvarImagens(this)">Salvar imagens para uso offline</button>')+'<input type="search" id="midiaBusca" placeholder="Pesquisar modelo" aria-label="Pesquisar modelo" oninput="linhas()"><label><input style="width:auto" type="checkbox" id="soLocal" onchange="linhas()"> Somente offline</label><div id="midiaLista"></div>')
+ pop('panel9',title('Modelos 3D')+'<p id="uso"></p>'+(apk11?'<p>Imagens e fichas já estão no aparelho. Abra um modelo com internet ou toque em Salvar para usá-lo offline. Remover libera apenas o modelo.</p>':local9?'<p>Use Importar-3D.bat para adicionar arquivos. Para liberar espaço, mova o arquivo numerado para outra pasta e rode Atualizar-lista.bat.</p>':'<p>Os modelos abertos ficam no cache quando há espaço disponível. Remover libera apenas a cópia deste navegador.</p><button id="galeria" onclick="salvarImagens(this)">Salvar imagens para uso offline</button>')+'<input type="search" id="midiaBusca" placeholder="Pesquisar modelo" aria-label="Pesquisar modelo" oninput="linhas()"><label><input style="width:auto" type="checkbox" id="soLocal" onchange="linhas()"> Somente offline</label><div id="midiaLista"></div>')
  linhas()
 }
 function linhas(){
@@ -44,7 +45,7 @@ async function cachear(el,n){
 async function salvarImagens(btn){
  btn.disabled=true
  try{
- const c=await caches.open('digipath-web-10'),files=all.flatMap(i=>[i.portrait,i.img,i.art]).filter(Boolean)
+ const c=await caches.open('digipath-web-11'),files=all.flatMap(i=>[i.portrait,i.img,i.art]).filter(Boolean)
  for(let j=0;j<files.length;j+=6){
   btn.textContent='Salvando imagens · '+Math.round(j*100/files.length)+'%'
   await Promise.all(files.slice(j,j+6).map(async f=>{if(!await c.match(f))await c.add(f)}))

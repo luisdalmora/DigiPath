@@ -1,7 +1,7 @@
-const app='digipath-web-10',base=new URL('index.html',self.location),all=['index.html','guia.js','painel.css','palco.css','palco.js','estilo.css','arvore.css','catalogo.js','app.js','midia.js','arvore.js','modelos/lista.js','pesos.js','visor.html','motor3d.js']
-self.addEventListener('install',e=>e.waitUntil(caches.open(app).then(c=>c.addAll(all)).then(()=>self.skipWaiting())))
+const app='digipath-web-11',base=new URL('index.html',self.location),all=['index.html','guia.js','painel.css','palco.css','palco.js','estilo.css','arvore.css','catalogo.js','app.js','midia.js','arvore.js','modelos/lista.js','pesos.js','visor.html','motor3d.js']
+self.addEventListener('install',e=>e.waitUntil(caches.open(app).then(c=>c.addAll(all.map(f=>new Request(new URL(f,base),{cache:"reload"})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- const old=await caches.open('digipath-web-09'),fresh=await caches.open(app)
+ const old=await caches.open('digipath-web-10'),fresh=await caches.open(app)
  for(const r of await old.keys())if(new URL(r.url).pathname.includes('/img/')){
   try{const v=await old.match(r);if(v)await fresh.put(r,v)}catch{}
  }

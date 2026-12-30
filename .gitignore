@@ -13,3 +13,8 @@ modelos/
 pacotes/
 falhas-modelos.txt
 .vercel
+
+*.apk
+*.jks
+*.p12
+android/out/

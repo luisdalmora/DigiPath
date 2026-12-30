@@ -41,3 +41,4 @@ for(const [file,hash] of models){
  if(createHash('sha256').update(b).digest('hex')!==hash)throw Error('Falha ao conferir '+file)
 }
 console.log('476 modelos verificados.')
+await import('./android/snapshot.mjs')

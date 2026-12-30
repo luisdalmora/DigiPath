@@ -1,4 +1,16 @@
-# DigiPath 1.0
+# DigiPath 1.1
+
+[Guia na Vercel](https://digipath-mu.vercel.app/) · [Instalar no Android](https://github.com/luisdalmora/DigiPath/releases/download/v1.1/DigiPath-1.1.apk)
+
+## Android
+
+Android 8 ou superior com Android System WebView atualizado. A primeira abertura funciona sem internet. As fichas, imagens, requisitos, rotas e favoritos ficam disponíveis no aparelho. Para guardar modelos, abra Minha coleção → Modelos 3D e toque em Salvar com internet. O cache pode ser removido pelo sistema em caso de pouco espaço.
+
+**Transferir a coleção do navegador.** No site, abra o contador de adquiridos no topo, toque em Salvar progresso e leve o JSON para o celular. No aplicativo, toque no mesmo contador, escolha Restaurar cópia e confirme a substituição. Faça uma cópia antes de restaurar dados. O aplicativo e o navegador mantêm coleções independentes. Não há login nem envio das marcações para a Vercel.
+
+**Atualizações.** Ao abrir o aplicativo, o DigiPath consulta o índice da Vercel e baixa somente os arquivos diferentes. O guia novo entra em uso na próxima inicialização ou em Minha coleção → Verificar atualização. Se a rede cair, a edição instalada continua disponível. A atualização não limpa o armazenamento da coleção. Para alterações no aplicativo Android em si, instale o novo APK assinado sobre o anterior e confirme a instalação no Android. Desinstalar ou apagar os dados do aplicativo remove o progresso local.
+
+## Guia
 
 Abra um requisito na árvore ou na rota para consultar treinos, receitas e locais de obtenção. Os nomes de itens em inglês facilitam a busca nos menus do jogo. Veja as [referências](referencias.md).
 

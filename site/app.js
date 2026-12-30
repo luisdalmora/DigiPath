@@ -102,16 +102,17 @@ function pathFrom(n){
  $('how').scrollTop=0
 }
 function settings(){
- pop('prefs',title('Minha coleção')+`<h3>${count()} de 476 adquiridos</h3><div class="flex"><button onclick="$('prefs').close();gestao()">Modelos 3D</button><button onclick="$('prefs').close();filtrarFavoritos()">★ Favoritos</button></div><progress max="476" value="${count()}"></progress><p>Marque o círculo ao lado do nome para registrar um Digimon.</p><label>Imagem principal<select id="look" onchange="look=this.value;save();hero()"><option value="game">Perfil de Time Stranger</option><option value="ref">Arte de referência</option></select></label><p>Progresso salvo neste navegador.</p><div class="actions"><button onclick="backup()">Salvar progresso</button><button onclick="$('restore').click()">Restaurar cópia</button><input hidden type="file" id="restore" accept=".json"></div>`)
+ pop('prefs',title('Minha coleção')+`<h3>${count()} de 476 adquiridos</h3><div class="flex"><button onclick="$('prefs').close();gestao()">Modelos 3D</button><button onclick="$('prefs').close();filtrarFavoritos()">★ Favoritos</button></div><progress max="476" value="${count()}"></progress><p>Marque o círculo ao lado do nome para registrar um Digimon.</p><label>Imagem principal<select id="look" onchange="look=this.value;save();hero()"><option value="game">Perfil de Time Stranger</option><option value="ref">Arte de referência</option></select></label><p>${apk11?"Progresso salvo neste aparelho. Para trazer a coleção do navegador, restaure o JSON exportado no site.":"Progresso salvo neste navegador."}</p><div class="actions"><button onclick="backup()">Salvar progresso</button><button onclick="$('restore').click()">Restaurar cópia</button><input hidden type="file" id="restore" accept=".json,application/json"></div><div class="android11">${apk11?'<strong>Guia offline</strong><p id="sync11"></p><button onclick="location.href=&quot;digipath://update&quot;">Verificar atualização</button>':'<strong>DigiPath para Android</strong><p>Leve as fichas e imagens offline. Salve seu progresso acima e restaure a cópia no aplicativo.</p><a href="https://github.com/luisdalmora/DigiPath/releases/download/v1.1/DigiPath-1.1.apk" target="_blank" rel="noopener">Baixar APK · Android 8+</a>'}</div>`)
+ if(apk11)$('sync11').textContent=sync11
  $('look').value=look
  $('restore').onchange=async e=>{
  try{let f=e.target.files[0];if(!f)return;if(f.size>2000000)throw Error()
  let o=JSON.parse(await f.text()),s=o.estado,valid=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>!['__proto__','constructor','prototype'].includes(k))
  if((s?.fav&&(!valid(s.fav)||Object.values(s.fav).some(v=>typeof v!=="boolean")))||o.digipath!==4||![s,s.v,s.got,s.c].every(valid)||!Object.values(s.v).every(valid)||!Object.values(s.c).concat(Object.values(s.got)).every(v=>typeof v==='boolean'))throw Error()
- if(confirm('Substituir o progresso deste navegador pelos dados da cópia?')){localStorage.setItem('dp03',JSON.stringify(s));location.reload()}
+ if(confirm('Substituir o progresso local pelos dados da cópia?')){localStorage.setItem('dp03',JSON.stringify(s));location.reload()}
  }catch{alert('Não foi possível restaurar. Confira o arquivo e o espaço disponível.')}finally{e.target.value=''}}
 }
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({digipath:4,estado:st})],{type:'application/json'}));a.download='DigiPath-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function backup(){if(apk11){prompt('DigiPathBackup',JSON.stringify({digipath:4,estado:st}));return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({digipath:4,estado:st})],{type:'application/json'}));a.download='DigiPath-progresso.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 $('lens').innerHTML=icon('search')
 for(let [id,prop] of [['stage','stage'],['family','family']]){
  let vals=[...new Set(all.map(i=>i[prop]))];if(id==='family')vals.sort((a,b)=>a.localeCompare(b,'pt-BR'))
@@ -121,7 +122,7 @@ for(let id of ['search','stage','family','owned'])$(id).oninput=filter
 $('search').onkeydown=e=>{if(e.key==='Enter')document.querySelector('#list .entry')?.click()}
 matchMedia('(max-width:760px)').onchange=()=>draw()
 
-if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('notice').textContent='Cache offline indisponível.'})
+if(!apk11&&location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('notice').textContent='Cache offline indisponível.'})
 
 window.addEventListener('message',e=>{
  const f=$('viewer').querySelector('iframe'),id=e.data?.ficha
@@ -130,3 +131,18 @@ window.addEventListener('message',e=>{
  $('externo').href='https://nuffle.me/dsts-viewer?m='+encodeURIComponent(D[id].slug)
  if(e.data.abrir){$('viewer').close();navigate(id)}
 })
+
+function voltar11(){
+ const dialogs=Array.from(document.querySelectorAll('dialog[open]'))
+ const top=dialogs.find(d=>d.contains(document.activeElement))||dialogs.at(-1)
+ if(top)top.close()
+ else if(trail.length&&(!mobile()||document.body.classList.contains('detail')))previous()
+ else if(mobile()&&document.body.classList.contains('detail'))backList()
+ else return false
+ return true
+}
+let sync11='Atualização automática ao abrir com internet. Os modelos 3D são baixados à parte.'
+function status11(msg){
+ sync11=msg
+ if($('sync11'))$('sync11').textContent=msg
+}

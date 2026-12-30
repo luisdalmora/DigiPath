@@ -1,0 +1,8 @@
+<resources>
+ <style name="Guia" parent="android:style/Theme.Material.NoActionBar">
+  <item name="android:windowBackground">#080f1c</item>
+  <item name="android:navigationBarColor">#080f1c</item>
+  <item name="android:statusBarColor">#080f1c</item>
+  <item name="android:colorAccent">#50e8cd</item>
+ </style>
+</resources>
