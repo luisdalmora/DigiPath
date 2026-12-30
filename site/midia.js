@@ -45,7 +45,7 @@ async function cachear(el,n){
 async function salvarImagens(btn){
  btn.disabled=true
  try{
- const c=await caches.open('digipath-web-11'),files=all.flatMap(i=>[i.portrait,i.img,i.art]).filter(Boolean)
+ const c=await caches.open('digipath-web-11b'),files=all.flatMap(i=>[i.portrait,i.img,i.art]).filter(Boolean)
  for(let j=0;j<files.length;j+=6){
   btn.textContent='Salvando imagens · '+Math.round(j*100/files.length)+'%'
   await Promise.all(files.slice(j,j+6).map(async f=>{if(!await c.match(f))await c.add(f)}))

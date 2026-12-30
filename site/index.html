@@ -1,5 +1,19 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DigiPath • Guia de Digimon</title>
 <link rel="stylesheet" href="estilo.css"><link rel="stylesheet" href="arvore.css"><link rel="stylesheet" href="painel.css"><body>
+<!-- Perfis 512 px: alinhar vermelho e azul ao verde (5/512). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="rgb11" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+ <feOffset in="SourceGraphic" dx="-.009765625" dy="-.009765625" result="rb"/>
+ <feColorMatrix in="rb" values="1 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="magenta"/>
+ <feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="green"/>
+ <feComposite in="green" in2="magenta" operator="arithmetic" k2="1" k3="1" result="color"/>
+ <feComposite in="color" in2="rb" operator="in"/>
+ <feComposite in2="SourceGraphic" operator="in" result="aligned"/>
+ <feColorMatrix in="aligned" type="saturate" values=".38" result="edge"/>
+ <feOffset in="SourceAlpha" dx="-.018" dy="-.018" result="inside"/>
+ <feComposite in="aligned" in2="inside" operator="in" result="center"/>
+ <feComposite in="center" in2="edge" operator="atop"/>
+</filter></defs></svg>
 <header><div class="flex brand"><svg viewBox="0 0 40 40" fill="none" stroke="#50e8cd" stroke-width="3"><path d="M20 2 36 11V29L20 38 4 29V11Z"/><path d="M12 26V14L21 19 29 14M21 19V30"/><circle fill="#50e8cd" cx="12" cy="14" r="2"/><circle fill="#50e8cd" cx="29" cy="14" r="2"/></svg><strong>Digi<span>Path</span></strong><span class="game">TIME STRANGER</span></div><div class="flex"><button id="recent" onclick="recentes()" aria-label="Histórico">↶ <span class="hideSm">Recentes</span></button><button id="progress" onclick="settings()"></button></div></header>
 <div class="layout"><aside><div class="controls"><div class="between"><h2>Digimon</h2><span class="num" id="total"></span></div><div class="search"><span id="lens"></span><input type="search" id="search" aria-label="Pesquisar Digimon" placeholder="Nome ou número" autocomplete="off"></div><div class="flex"><select id="stage" aria-label="Estágio"><option value="">Estágios</option></select><select id="family" aria-label="Tipo"><option value="">Tipos</option></select><button id="order" onclick="sortList()" title="Ordenar por número ou nome">Nº</button></div><div class="between" style="margin-top:10px"><select style="width:auto;background:transparent;border:none;color:#abc3db" id="owned" aria-label="Coleção"><option value="">Todos</option><option value="yes">Adquiridos</option><option value="fav">★ Favoritos</option><option value="local">3D offline</option><option value="no">Pendentes</option></select><button class="mini" onclick="clearFilters()">Limpar filtros</button></div></div><div id="list"></div></aside>
 <main id="main"><div id="back" class="between"><button class="mobile mini" onclick="backList()">‹ Lista de Digimon</button><button id="previous" class="mini" onclick="previous()"></button></div><div id="hero"></div><div id="tree"></div><div id="sheetMeta"></div><p id="notice"></p></main></div>
