@@ -1,6 +1,6 @@
 # DigiPath 1.1
 
-[Guia na Vercel](https://digipath-mu.vercel.app/) · [Instalar no Android](https://github.com/luisdalmora/DigiPath/releases/download/v1.1/DigiPath-1.1.apk)
+[Guia na Vercel](https://digipath-mu.vercel.app/) · [Instalar no Android](https://github.com/luisdalmora/DigiPath/releases/download/v1.1-r2/DigiPath-1.1.apk)
 
 ## Android
 

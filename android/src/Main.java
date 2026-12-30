@@ -24,6 +24,7 @@ public final class Main extends Activity {
  private JSONObject ready;
  private void toast(String text){Toast.makeText(this,text,Toast.LENGTH_SHORT).show();}
  private void sync(String text){
+  if(web==null)return;
   status=text;
   web.evaluateJavascript("window.status11 && status11("+JSONObject.quote(text)+")",null);
  }
@@ -44,7 +45,7 @@ public final class Main extends Activity {
    try{
     JSONObject result=guide.update();
     runOnUiThread(()->{
-     if(isDestroyed())return;
+     if(isDestroyed()||web==null)return;
      checking=false;
      if(result==guide.current){sync("Guia atualizado. Fichas e imagens disponíveis offline.");return;}
      ready=result;
@@ -53,7 +54,7 @@ public final class Main extends Activity {
     });
    }catch(Exception ex){
     runOnUiThread(()->{
-     if(isDestroyed())return;
+     if(isDestroyed()||web==null)return;
      checking=false;
      sync("Não foi possível verificar agora. O guia salvo continua disponível. Tente novamente com internet.");
     });
@@ -69,6 +70,30 @@ public final class Main extends Activity {
   if(path.endsWith(".jpg"))return "image/jpeg";
   return "text/plain";
  }
+ private void recovery(){
+  if(web!=null){
+   if(web.getParent() instanceof ViewGroup)((ViewGroup)web.getParent()).removeView(web);
+   web.destroy();web=null;
+  }
+  LinearLayout pane=new LinearLayout(this);
+  pane.setOrientation(LinearLayout.VERTICAL);
+  pane.setGravity(Gravity.CENTER);
+  int gap=(int)(24*getResources().getDisplayMetrics().density);
+  pane.setPadding(gap,gap,gap,gap);
+  TextView title=new TextView(this);
+  title.setText("DigiPath");title.setTextSize(28);title.setTextColor(0xff50e8cd);
+  pane.addView(title);
+  TextView message=new TextView(this);
+  message.setText("O Android interrompeu a exibição do guia. Tente abrir novamente. Se o problema continuar, atualize o Android System WebView e o Chrome. Evite desinstalar o DigiPath para manter sua coleção.");
+  message.setTextSize(16);message.setPadding(0,gap,0,gap);pane.addView(message);
+  Button retry=new Button(this);retry.setText("Reabrir guia");retry.setOnClickListener(v->recreate());pane.addView(retry);
+  Button browser=new Button(this);browser.setText("Abrir site no navegador");
+  browser.setOnClickListener(v->{
+   try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(Guide.ROOT)));}
+   catch(ActivityNotFoundException ex){toast("Navegador indisponível.");}
+  });
+  pane.addView(browser);setContentView(pane);
+ }
  @Override protected void onCreate(Bundle saved){
   super.onCreate(saved);
   try{guide=new Guide(getApplicationContext());}
@@ -78,7 +103,8 @@ public final class Main extends Activity {
    android.graphics.Insets x=i.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout()|WindowInsets.Type.ime());
    v.setPadding(x.left,x.top,x.right,x.bottom);return WindowInsets.CONSUMED;
   });
-  web=new WebView(this);root.addView(web);setContentView(root);
+  try{web=new WebView(this);}catch(RuntimeException e){recovery();return;}
+  root.addView(web);setContentView(root);
   web.setBackgroundColor(0xff080f1c);
   WebSettings s=web.getSettings();
   s.setUserAgentString(s.getUserAgentString()+" DigiPathAndroid/1.1");
@@ -86,6 +112,10 @@ public final class Main extends Activity {
   s.setAllowFileAccess(false);s.setAllowContentAccess(false);
   s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   web.setWebViewClient(new WebViewClient(){
+   @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail){
+    if(view==web)recovery();
+    return true;
+   }
    @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
     Uri u=r.getUrl();
     if(own(u)){
