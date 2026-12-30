@@ -62,21 +62,15 @@ function photo(style=look){let i=D[curr],ref=style==='ref'&&i.art
  pop('zoom',title(i.name)+`<img class="${ref?'ref':'gameImage'}" src="${art(curr,style)}" alt="${i.name}"><small>${ref?'Arte de referência · '+i.size:'Perfil de Time Stranger · 512 × 512'} px</small>${i.art?'<p><button onclick="photo(\''+(ref?'game':'ref')+'\')">'+(ref?'Ver perfil':'Ver arte alternativa')+'</button></p>':''}`)}
 function view3d(){
  let i=D[curr],url='https://nuffle.me/dsts-viewer?m='+encodeURIComponent(i.slug)
- pop('viewer',`<div class="between"><h2>${i.name} · 3D</h2><a target="_blank" rel="noopener noreferrer" href="${url}">DSTS online ↗</a><button class="close" aria-label="Fechar" onclick="$('viewer').close()">${icon('x')}</button></div><iframe title="Modelo 3D de ${i.name}" src="./visor.html?n=${i.id}"></iframe>`)
+ pop('viewer',`<div class="between"><h2 id="visorNome">${i.name} · 3D</h2><a id="externo" target="_blank" rel="noopener noreferrer" href="${url}">Abrir DSTS ↗</a><button class="close" aria-label="Fechar" onclick="$('viewer').close()">${icon('x')}</button></div><iframe title="Modelo 3D de ${i.name}" src="./visor.html?n=${i.id}"></iframe>`)
 }
 $('viewer').onclose=()=>$('viewer').replaceChildren()
-const farm={SP:'Boombox',HP:'Sauna',ATK:'Punching Bag',DEF:'Club',SPD:'Treadmill',INT:'Classroom',SPI:'Tearoom'}
-function hint(k,n){
- let label=k==='Rank'?'Agent Rank':k
- let t=k==='Rank'?'Conclua missões principais e secundárias. Invista os Anomaly Points na árvore Agent Skills para aumentar o Agent Rank.':farm[k]?'Na DigiFarm, instale '+farm[k]+' A e selecione o Digimon para treinar '+k+'. Ganho de referência em 30 minutos: +'+(['HP','SP'].includes(k)?100:30)+'. Confira o efeito do treino sobre a personalidade.':k==='Talento'?'Consulte Talent na ficha depois de evoluir ou regredir. Talento e nível são atributos diferentes.':k==='Personalidade'?'Confira a personalidade atual na ficha do Digimon. Na DigiFarm, verifique os efeitos do treino sobre a personalidade antes de iniciar.':k.includes('Digi-Egg')?'Procure a oficina de Guardromon (Gold) no presente. '+(k.includes('Miracles')||k.includes('Destiny')?'Separe um Immortal Egg e confira os demais materiais.':n===183?'Separe 5 Fluid Animation Data, Wolkenapalm I e 10.000 ienes.':'Confira os materiais e o disco de habilidade pedidos na loja.'):k.includes('DLC')?'Confira o conteúdo adicional disponível na sua edição.':D[n].extra.includes(k)?'Localização ainda sem confirmação.':'Abra Agent Skills e conte as habilidades aprendidas no ramo de '+k+'. Use pontos de anomalia para desbloquear novas habilidades.'
- pop('tips',title(label)+'<p>'+t+'</p>')
-}
 function kind(x,y){return D[x].mode.includes(y)?'Forma':D[x].down.includes(y)?'Regressão':D[y].dna.length?'Fusão DNA':'Evolução'}
 function requirements(x,y){
  let i=D[y],k=kind(x,y)
- if(k==='Regressão')return D[x].dna.length?'<small class="pending">Confira as opções de separação da fusão DNA no jogo.</small>':`<small>Já encontrou ${i.name} <b>ou</b> a personalidade atual de ${D[x].name} é</small><button onclick="hint('Personalidade',${y})">${i.pers}</button>`
- let html=k==='Forma'?'<small>Troca de forma · Confira o desbloqueio no jogo.</small>':Object.entries(i.req).map(([t,v])=>`<button onclick="hint('${t}',${y})">${t==='Rank'?'Agent Rank':['SP','HP'].includes(t)?t+' máx.':t} <b>${v}+</b></button>`).join('')
- if(k==='Fusão DNA')html+=dupla(i,x)
+ if(k==='Regressão')return D[x].dna.length?`<button onclick="hint('Separação',${y},${x})">Separar fusão DNA</button>`:`<small>Já encontrou ${i.name} <b>ou</b> a personalidade atual de ${D[x].name} é</small><button onclick="hint('Personalidade',${y},${x})">${i.pers}</button>`
+ let html=k==='Forma'?`<button onclick="hint('Forma',${y},${x})">Troca de forma</button>`:Object.entries(i.req).map(([t,v])=>`<button onclick="hint('${t}',${y})">${t==='Rank'?'Agent Rank':['SP','HP'].includes(t)?t+' máx.':t} <b>${v}+</b></button>`).join('')
+ if(k==='Fusão DNA')html+=dupla(i,x)+`<button onclick="hint('DNA',${y},${x})">Ajustar personalidades</button>`
  return html+i.extra.map(t=>`<button onclick="hint('${t}',${y})">${t}</button>`).join('')||'<small>Sem requisito cadastrado.</small>'
 }
 function node(x,y,step=''){let i=D[y];return `<div class="node">${entry(y,'navigate('+y+')',step+kind(x,y)+' · '+i.stage)}<div class="req">${requirements(x,y)}</div></div>`}
@@ -128,3 +122,11 @@ $('search').onkeydown=e=>{if(e.key==='Enter')document.querySelector('#list .entr
 matchMedia('(max-width:760px)').onchange=()=>draw()
 
 if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('notice').textContent='Cache offline indisponível.'})
+
+window.addEventListener('message',e=>{
+ const f=$('viewer').querySelector('iframe'),id=e.data?.ficha
+ if(!f||f.contentWindow!==e.source||!Number.isInteger(id)||!D[id])return
+ $('visorNome').textContent=D[id].name+' · 3D'
+ $('externo').href='https://nuffle.me/dsts-viewer?m='+encodeURIComponent(D[id].slug)
+ if(e.data.abrir){$('viewer').close();navigate(id)}
+})

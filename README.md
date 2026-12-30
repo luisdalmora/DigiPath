@@ -1,4 +1,8 @@
-# DigiPath
+# DigiPath 1.0
+
+Abra um requisito na árvore ou na rota para consultar treinos, receitas e locais de obtenção. Os nomes de itens em inglês facilitam a busca nos menus do jogo. Veja as [referências](referencias.md).
+
+Em Ver 3D, pesquise outro Digimon, explore evoluções e regressões ou escolha Ver ficha para voltar ao catálogo. O visor usa os mesmos pacotes de modelos da 0.9. Se você já instalou os modelos no Windows, preserve a pasta site/modelos ao atualizar.
 
 Guia de fãs em português para Digimon Story Time Stranger. Escolha um Digimon e abra os ramos da árvore com o botão +. Clique no retrato para trocar de ficha ou em um requisito para consultar a orientação. Como obter calcula a menor sequência de transformações para o Digimon escolhido. As fusões permitem consultar a preparação do parceiro em uma janela separada.
 

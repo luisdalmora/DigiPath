@@ -1,0 +1,41 @@
+# Referências da edição 1.0
+
+Consulte a ficha de cada chip para o tesouro correspondente. Os preços e os estoques podem variar com a etapa da história. Para as receitas com discos de habilidade, as listas de materiais da oficina foram complementadas pelos guias de fabricação.
+
+- <https://digimon-story.mtwildwood.net/guide/agent-skills/>
+- <https://digimon-story.mtwildwood.net/guide/personality/>
+- <https://digimon-story.mtwildwood.net/guide/digivolution/>
+- <https://digimon-story.mtwildwood.net/guide/digifarm/>
+- <https://digimon-story.mtwildwood.net/shops/central-town-zudomon/>
+- <https://digimon-story.mtwildwood.net/shops/factorial-town-guardromon-gold/>
+- <https://digimon-story.mtwildwood.net/shops/central-town-dinohyumon/>
+- <https://digimon-story.mtwildwood.net/shops/central-town-vademon/>
+- <https://digimon-story.mtwildwood.net/shops/central-town-mushroomon/>
+- <https://digimon-story.mtwildwood.net/shops/the-in-between-theater-skill-disc-shop/>
+- <https://digimon-story.mtwildwood.net/items/fragment-memories/>
+- <https://www.dbltap.com/guides/digimon-story-time-stranger-unlock-digi-eggs-spirits>
+- <https://ensinandoavencer.com.br/guia-digi-eggs-digimon-story-time-stranger/>
+- <https://digimon-generation.org/games/time-stranger-digi-eggs-spirits/>
+- <https://www.dualshockers.com/digimon-story-time-stranger-the-greatest-omni-carnival-guide/>
+- <https://criticalhits.com.br/dicas/digimon-story-time-stranger-como-obter-a-omni-blade/>
+- <https://digimon-story.mtwildwood.net/items/hp-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/sp-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/atk-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/def-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/int-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/spi-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/spd-augment-chip-iii/>
+- <https://digimon-story.mtwildwood.net/items/hp-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/sp-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/atk-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/def-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/int-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/spi-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/spd-augment-chip-ii/>
+- <https://digimon-story.mtwildwood.net/items/hp-augment-chip-i/>
+- <https://digimon-story.mtwildwood.net/items/sp-augment-chip-i/>
+- <https://digimon-story.mtwildwood.net/items/atk-augment-chip-i/>
+- <https://digimon-story.mtwildwood.net/items/def-augment-chip-i/>
+- <https://digimon-story.mtwildwood.net/items/int-augment-chip-i/>
+- <https://digimon-story.mtwildwood.net/items/spi-augment-chip-i/>
+- <https://digimon-story.mtwildwood.net/items/spd-augment-chip-i/>

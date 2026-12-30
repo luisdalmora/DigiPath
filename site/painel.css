@@ -1,0 +1,8 @@
+#tips{width:min(640px,96vw);padding:0 19px 20px;overflow-wrap:anywhere}
+#tips .between{position:sticky;top:0;background:#101d31;z-index:1;padding:15px 0;border-bottom:1px solid #314765;margin-bottom:10px}
+#tips h2{font-size:20px}#tips h3{font-size:16px;margin:15px 0 6px;color:var(--a)}
+.guia10{color:#d3dfed;font-size:15px;line-height:1.55}.guia10 ol{padding-left:24px}.guia10 li{padding:3px 0 4px 3px}.guia10 li::marker{color:var(--a);font-weight:700}
+.guia10 p,.guia10 ol{margin:6px 0}.guia10 details,.guia10 .ingred{background:#0a1627;margin:7px 0;padding:10px 13px;border-radius:10px;border:1px solid #29405b}
+.guia10 summary{cursor:pointer;font-weight:600;color:#fff}.guia10 summary b{color:#51e5ce;float:right;font-size:14px}.guia10 .ingred{font-size:14px}.guia10 .ingred strong{color:#ffd779}.guia10 .ingred div{margin-top:4px}.guia10 .ingred .ingred{padding:6px;border:0;border-left:2px solid #336074;border-radius:0}.destino{display:flex;align-items:center;gap:10px}.destino .avatar{width:40px;height:40px}
+.mapaP{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0}.mapaP span{padding:9px 2px;text-align:center;border-radius:6px;background:#192f48;font-size:12px}.mapaP .alvo{background:#53efd0;color:#081828;font-weight:bold}
+@media(max-width:480px){#tips{padding:0 12px 14px}#tips h2{font-size:16px}.guia10{font-size:14px}.guia10 summary b{display:block;float:none}.mapaP span{font-size:10px}}

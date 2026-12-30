@@ -1,6 +1,12 @@
-const app='digipath-web-09',base=new URL('index.html',self.location),all=['index.html','estilo.css','arvore.css','catalogo.js','app.js','midia.js','arvore.js','modelos/lista.js','pesos.js','visor.html','motor3d.js']
+const app='digipath-web-10',base=new URL('index.html',self.location),all=['index.html','guia.js','painel.css','palco.css','palco.js','estilo.css','arvore.css','catalogo.js','app.js','midia.js','arvore.js','modelos/lista.js','pesos.js','visor.html','motor3d.js']
 self.addEventListener('install',e=>e.waitUntil(caches.open(app).then(c=>c.addAll(all)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const old=await caches.open('digipath-web-09'),fresh=await caches.open(app)
+ for(const r of await old.keys())if(new URL(r.url).pathname.includes('/img/')){
+  try{const v=await old.match(r);if(v)await fresh.put(r,v)}catch{}
+ }
+ await self.clients.claim()
+})()))
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url)
  if(u.origin!==base.origin||e.request.method!=='GET')return

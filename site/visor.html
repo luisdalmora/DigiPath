@@ -1,11 +1,13 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modelo 3D</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;color:#d2e1fa;font:14px system-ui;background:#091426}#stage{min-height:0;flex:1;position:relative;background:radial-gradient(ellipse at 50% 75%,#253c59,transparent 75%)}canvas{display:block}footer{padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;border-top:1px solid #28415f}select,button{font:inherit;color:inherit;background:#142641;cursor:pointer;border:1px solid #355576;padding:8px;border-radius:8px;max-width:100%}button:hover,select:hover{border-color:#56efca}#play{background:#56ebce;color:#081729;font-weight:bold}#msg{position:absolute;inset:45% 6% auto;text-align:center}small{display:block;text-align:center;color:#afc5dc;padding:6px} [hidden]{display:none!important}input{accent-color:#56ebce;width:min(160px,45vw)}@media(max-width:550px){footer{gap:5px;padding:6px}select,button{padding:6px;font-size:13px}}
-</style>
+</style><link rel="stylesheet" href="palco.css">
+<header><strong>DigiPath <span>3D</span></strong><form id="busca"><input id="busca3" type="search" placeholder="Nome ou número" autocomplete="off" aria-label="Procurar Digimon"><div id="result" hidden></div></form><button id="prev3" aria-label="Anterior">‹</button><button id="next3" aria-label="Próximo">›</button><button id="aleatorio">Aleatório</button><button id="ficha3">Ver ficha</button></header>
+<main><section id="arena"><div id="nome"></div><div class="feixes"></div><div id="base"></div>
 <div id="stage"><div id="msg">Preparando modelo…</div></div>
-<footer hidden id="panel"><button id="play">Pausar</button><select id="clip" aria-label="Animação"></select><select id="face" aria-label="Expressão"></select><select aria-label="Velocidade" id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><input id="pos" type="range" min="0" value="0" aria-label="Quadro"><button id="reset">Centralizar</button></footer>
+</section><aside id="info"></aside></main><footer hidden id="panel"><button id="play">Pausar</button><select id="clip" aria-label="Animação"></select><select id="face" aria-label="Expressão"></select><select aria-label="Velocidade" id="speed"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><input id="pos" type="range" min="0" value="0" aria-label="Quadro"><button id="reset">Centralizar</button></footer>
 <small>Arraste para girar · Use a roda ou dois dedos para aproximar</small>
-<script src="midia.js"></script><script src="motor3d.js"></script>
+<script src="catalogo.js"></script><script src="midia.js"></script><script src="motor3d.js"></script>
 <script>
 const $=s=>document.getElementById(s),n=Number(new URLSearchParams(location.search).get('n'))
 let api,url
@@ -16,7 +18,7 @@ window.dpModel=(id,b)=>{
  try{
  url=URL.createObjectURL(new Blob([typeof b==='string'?Uint8Array.from(atob(b),x=>x.charCodeAt(0)):b],{type:'model/gltf-binary'}))
  api=createDSTS($('stage'),{onClipsChanged:x=>options('clip',x),onFaceClipsChanged:x=>options('face',x),onClipPlayed:x=>$('clip').value=x,onFaceClipPlayed:x=>$('face').value=x,onContextLost:()=>error('WebGL'),onLoadError:error,onModelLoaded:()=>{$('msg').hidden=true;$('panel').hidden=false},onFrameChange:({current,total})=>{$('pos').max=Math.max(total-1,0);$('pos').value=current}})
- api.setVerticalRotationUnlocked(true);api.setShading('chr-cel');api.load(url,{resetCamera:true,initialPaused:false}).catch(error)
+ api.setBackgroundColor(null);api.setStageVisible(false);api.setGridVisible(false);api.setVerticalRotationUnlocked(true);api.setShading('chr-cel');api.load(url,{resetCamera:true,initialPaused:false}).catch(error)
  }catch(e){error(e)}
 }
 function play(b){api.setPlaying(b);$('play').textContent=b?'Pausar':'Reproduzir'}
@@ -31,4 +33,4 @@ const script=document.createElement('script')
 script.onerror=()=>{$('msg').textContent='Modelo ausente. Copie '+String(n).padStart(3,'0')+'.js para a pasta modelos ou execute Baixar-3D.bat e reabra o visor.'}
 if(Number.isInteger(n)&&n>0&&n<=476){if(!local9)lerModelo(n).then(b=>dpModel(n,b)).catch(()=>{$('msg').textContent='Modelo indisponível. Conecte à internet para abrir pela primeira vez ou confira a instalação.'})
 else {script.src='modelos/'+String(n).padStart(3,'0')+'.js';document.body.append(script)}}
-</script></html>
+</script><script src="palco.js"></script></html>
